@@ -5,7 +5,6 @@ const pool = require('../db');
 // Filter support for city, zipcode, minPrice, maxPrice, beds, baths
 router.get('/', async (req, res) => {
     try{
-        
         //validate pagination
         let limit = 20;
         if (req.query.limit !== undefined){
@@ -81,6 +80,64 @@ router.get('/', async (req, res) => {
         console.error(err);
         res.status(500).json({ error: 'Failed to fetch properties' });
     }
+});
+
+router.get('/:id/openhouses', async (req, res) => {
+    try{
+        const { id } = req.params;
+
+        if (!/^\d{1,12}$/.test(id)){
+            return res.status(400).json({ error: 'Invalid property ID' });
+        }
+        //verify the property exists
+        const [property] = await pool.query(
+            'SELECT L_ListingID FROM rets_property WHERE L_ListingID = ?',
+            [id]
+        );
+        if (property.length === 0){
+            return res.status(404).json({ error: `Property with id  ${id} not found` });
+
+        }
+
+        // fetch open houses for the property, order by date and time
+        const [openHouses] = await pool.query(
+            'SELECT * FROM rets_openhouse WHERE L_ListingID = ? ORDER BY OpenHOuseDate, OH_StartTime',
+            [id]
+
+        );
+
+        res.json(openHouses);
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Failed to fetch open houses' });
+    }
+});
+
+// GET /api/properties/:id - Get a single property by ID
+router.get('/:id', async (req, res) => {
+    try{
+        const { id } = req.params;
+
+        // validate: listing IDs are numeric, <= 12 digits
+        if (!/^\d{1,12}$/.test(id)){
+            return res.status(400).json({ error: 'Invalid property ID' });
+        }
+
+        const [rows] = await pool.query(
+            'SELECT * FROM rets_property WHERE L_ListingID = ?',
+            [id]
+        );
+
+        if (rows.length === 0){
+            return res.status(404).json({ error: `Property with id ${id} not found `});
+        }
+
+        res.json(rows[0]); 
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Failed to fetch property' });
+    }
+
 });
 
 module.exports = router;
