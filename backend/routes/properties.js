@@ -7,7 +7,7 @@ router.get('/', async (req, res) => {
     try{
         //validate pagination
         let limit = 20;
-        if (req.query.limit !== undefined){
+        if (req.query.limit !== undefined){ 
             limit = Number(req.query.limit);
             if (!Number.isInteger(limit) || limit <= 0 || limit > 100){
                 return res.status(400).json({ error: 'limit must be an integer between 1 and 100' });
@@ -22,7 +22,7 @@ router.get('/', async (req, res) => {
         }
 
         //validate numeric filters
-        for (const field of ['minPrice', 'maxPrice', 'beds', 'baths']){ m
+        for (const field of ['minPrice', 'maxPrice', 'beds', 'baths']){ 
             if (req.query[field] !== undefined){
                 const n = Number(req.query[field]);
                 if (Number.isNaN(n) || n < 0){
