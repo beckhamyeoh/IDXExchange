@@ -82,11 +82,12 @@ router.get('/', async (req, res) => {
     }
 });
 
+// 4.2 GET /api/properties/:id/openhouses - Get open house events for a property
 router.get('/:id/openhouses', async (req, res) => {
     try{
         const { id } = req.params;
 
-        if (!/^\d{1,12}$/.test(id)){
+        if (!/^\d{1,12}$/.test(id)){        // 4.3 validate listing ID param on both endpts
             return res.status(400).json({ error: 'Invalid property ID' });
         }
         //verify the property exists
@@ -113,13 +114,13 @@ router.get('/:id/openhouses', async (req, res) => {
     }
 });
 
-// GET /api/properties/:id - Get a single property by ID
+// 4.1 GET /api/properties/:id - Get a single property by ID, or 404
 router.get('/:id', async (req, res) => {
     try{
         const { id } = req.params;
 
         // validate: listing IDs are numeric, <= 12 digits
-        if (!/^\d{1,12}$/.test(id)){
+        if (!/^\d{1,12}$/.test(id)){    // 4.3 validate listing ID param on both endpts
             return res.status(400).json({ error: 'Invalid property ID' });
         }
 

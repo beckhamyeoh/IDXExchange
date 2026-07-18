@@ -1,3 +1,4 @@
+// 5.24 listings page component with a grid of propertycard components
 // pull the first photo url out of L_Photos
 function getFirstPhoto(photosRaw){
     try{

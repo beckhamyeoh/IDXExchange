@@ -1,4 +1,4 @@
-// log every request: method, url, timestamp, response time in ms
+// 4.4 add request logging middleware: method, url, timestamp, response time in ms
 function logger(req, res, next){
     const start = Date.now();
 

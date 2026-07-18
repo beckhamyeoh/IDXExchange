@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+// 5.26 fetches data and handles the loading/error/count states
+import { useState, useEffect, useRef } from 'react';
 import { fetchProperties } from '../api/client';
 import PropertyCard from '../components/PropertyCard';
 import PropertyFilters from '../components/PropertyFilters';
@@ -7,11 +8,14 @@ function ListingsPage(){
     const [ data, setData ] = useState( null ); // the api response
     const [ loading, setLoading ] = useState(true); // whether the api call is in progress
     const [ error, setError ] = useState(null); // any error that occurred during the api call
+    const requestIdRef = useRef(0);             // track latest request
 
     // reusable loader strips empty filters then fetches
     const loadProperties = (filters) => {
         setLoading(true);
         setError(null);
+
+        const requestId = ++requestIdRef.current;   //call id
 
         // dont send empty filters to the api
         const active = {};
@@ -20,17 +24,20 @@ function ListingsPage(){
         });
 
         fetchProperties({ ...active, limit: 20, offset: 0 })
-            .then((result) => setData(result))
-            .catch((err) => setError(err.message))
-            .finally(() => setLoading(false));
+            .then((result) => {
+                if (requestId === requestIdRef.current) setData(result);
+            })
+            .catch((err) => {
+                if (requestId === requestIdRef.current) setError(err.message);
+            })
+            .finally(() => {
+                if (requestId === requestIdRef.current) setLoading(false);
+            });
     };
 
     useEffect(() => {
         loadProperties({}); // load all properties on first render
     }, []);
-
-    if (loading) return <p>Loading properties...</p>;
-    if (error) return <p>Error loading properties: {error}</p>;
 
     return (
         <div>
