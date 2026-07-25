@@ -1,6 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import PropertyFilters from './PropertyFilters';
-import { on } from '../../../backend/db';
 
 test('renders all the filter inputs', () => {
     render(<PropertyFilters onSearch={() => {}} />);

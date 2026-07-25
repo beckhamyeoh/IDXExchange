@@ -1,0 +1,306 @@
+[Adam Sadowsky] 18:00:29
+No.
+
+[Beckham Yeoh] 18:00:31
+Oh, okay. I forgot to turn on transcript.
+
+[Beckham Yeoh] 18:00:33
+Okay, there you go.
+
+[Beckham Yeoh] 18:00:35
+Cool. Tony's here.
+
+[Beckham Yeoh] 18:00:52
+All right, Tony, any questions this past week?
+
+[Zhican Quan] 18:00:56
+Uh, no, no, sorry for being late.
+
+[Beckham Yeoh] 18:00:58
+No worries, no worries. It's not been a minute.
+
+[Beckham Yeoh] 18:01:01
+Let's see anything else.
+
+[Beckham Yeoh] 18:01:06
+Oh, did you guys push your GitHub? I forgot to push my GitHub. I'm going to do that right now.
+
+[Beckham Yeoh] 18:01:23
+And while I'm doing that, I guess we'll start with the usual order. Tony, you can go ahead.
+
+[Zhican Quan] 18:01:37
+Okay.
+
+[Zhican Quan] 18:01:41
+Um, so, um, I added the front end, which, uh…
+
+[Zhican Quan] 18:01:50
+Yeah, the client is just where I handle all my API requests. And, um…
+
+[Zhican Quan] 18:01:59
+I think I have a listing… oh yeah, the property card was just to display all the properties, and then, um, the listing…
+
+[Zhican Quan] 18:02:09
+Just to show the data. And then, uh…
+
+[Zhican Quan] 18:02:17
+The package dot.
+
+[Zhican Quan] 18:02:20
+Okay, so where I have a, where I have a, where I added this proxy where.
+
+[Zhican Quan] 18:02:27
+So that React can just call upon the API on the property.
+
+[Zhican Quan] 18:02:34
+And then, um…
+
+[Zhican Quan] 18:02:42
+Yeah, um, the main function is this, right, for the, um, API request logic, and then I also have a error handling.
+
+[Zhican Quan] 18:02:53
+Oh, where's my error handling? Oh, here. The error handling. So if the back end is down, right, the front end gets a meaningful error message.
+
+[Zhican Quan] 18:03:07
+And yeah, I can just start the testing. I think I've… I have it… I have it up, running. Yeah, yeah, yeah. I started my backup, um, just quickly.
+
+[Zhican Quan] 18:03:31
+I think I have it on 3,000, I believe.
+
+[Zhican Quan] 18:03:37
+Yeah, there. Okay, yeah, and that's my, um, front end, and then you can see, uh…
+
+[Zhican Quan] 18:03:43
+I have all the pictures and.
+
+[Zhican Quan] 18:03:47
+Uh, and the leasing showing the properties, and some of them, the picture… I think the picture's not, like, there, so that's why the data's, like, a little…
+
+[Zhican Quan] 18:03:55
+But there's like no data in the thing.
+
+[Zhican Quan] 18:03:58
+And okay, and then if I…
+
+[Zhican Quan] 18:04:03
+Um, uh, where's my backend? Yeah.
+
+[Zhican Quan] 18:04:05
+So if I stop the backend.
+
+[Zhican Quan] 18:04:09
+Right, and then I'll…
+
+[Zhican Quan] 18:04:15
+Okay, then I refresh this page, I get this, um, error.
+
+[Zhican Quan] 18:04:20
+Then I get it back on.
+
+[Zhican Quan] 18:04:25
+And it's back. Yeah.
+
+[Beckham Yeoh] 18:04:31
+Nice.
+
+[Beckham Yeoh] 18:04:32
+Okay, I'll start mine.
+
+[Beckham Yeoh] 18:04:40
+Okay, so…
+
+[Beckham Yeoh] 18:04:44
+I well, we started with the proxy. So it runs on here a thousand, and then.
+
+[Beckham Yeoh] 18:04:51
+Client in this, um… that's all we're…
+
+[Beckham Yeoh] 18:04:55
+Number 23, create an API client module with functions for fetching properties.
+
+[Beckham Yeoh] 18:05:01
+So we have this page of properties. This is the error. That's the query.
+
+[Beckham Yeoh] 18:05:08
+And then that's just switching a single property. Same thing.
+
+[Beckham Yeoh] 18:05:13
+Property cards, listing page component with a grid of property card components.
+
+[Beckham Yeoh] 18:05:18
+Get the photo and then property card.
+
+[Beckham Yeoh] 18:05:21
+That's the property card of the whole thing you can see over here.
+
+[Beckham Yeoh] 18:05:26
+And then…
+
+[Beckham Yeoh] 18:05:27
+Trusting.
+
+[Beckham Yeoh] 18:05:29
+Fetches data and handles the loading error count states.
+
+[Beckham Yeoh] 18:05:34
+Yeah, we import a bunch of things up here.
+
+[Beckham Yeoh] 18:05:38
+Then…
+
+[Beckham Yeoh] 18:05:41
+Let's start this thing's page, the whole thing.
+
+[Beckham Yeoh] 18:05:44
+Then…
+
+[Beckham Yeoh] 18:05:51
+That's the…
+
+[Beckham Yeoh] 18:05:52
+What do you call it?
+
+[Beckham Yeoh] 18:05:54
+the CS; CS styling.
+
+[Beckham Yeoh] 18:05:57
+And then…
+
+[Beckham Yeoh] 18:05:59
+We run the app over here.
+
+[Beckham Yeoh] 18:06:01
+So I'll just type.
+
+[Beckham Yeoh] 18:06:03
+Hello. I should get nothing.
+
+[Beckham Yeoh] 18:06:07
+And then over here.
+
+[Beckham Yeoh] 18:06:11
+And then one, two, one.
+
+[Beckham Yeoh] 18:06:16
+They're so…
+
+[Beckham Yeoh] 18:06:18
+And then clear resets the whole thing.
+
+[Beckham Yeoh] 18:06:20
+Yes.
+
+[Beckham Yeoh] 18:06:30
+And then I think it's, um…
+
+[Beckham Yeoh] 18:06:32
+Okay, go ahead.
+
+[Adam Sadowsky] 18:06:38
+Okay, um…
+
+[Adam Sadowsky] 18:06:41
+I have my front-end folder here. I created a proxy to…
+
+[Adam Sadowsky] 18:06:47
+5,000.
+
+[Adam Sadowsky] 18:06:48
+My fetch properties are here, with the proper error handler.
+
+[Adam Sadowsky] 18:06:58
+My listing page, I have all my reacts set up.
+
+[Adam Sadowsky] 18:07:03
+Uh, defaulted to 20 for limit, and 0 for offset.
+
+[Adam Sadowsky] 18:07:08
+I have my, uh…
+
+[Adam Sadowsky] 18:07:10
+Set loading and set error handling.
+
+[Adam Sadowsky] 18:07:14
+This will then call the property card.
+
+[Adam Sadowsky] 18:07:22
+Oh, and it's where I fill in everything, when I take all the data out of the…
+
+[Adam Sadowsky] 18:07:27
+Property of that house.
+
+[Adam Sadowsky] 18:07:34
+Let's see if it's there. Can I route it through here?
+
+[Adam Sadowsky] 18:07:38
+And…
+
+[Adam Sadowsky] 18:07:39
+This is what I've done so far, and has the hover effect.
+
+[Adam Sadowsky] 18:07:43
+And…
+
+[Adam Sadowsky] 18:07:46
+Yeah, that is it.
+
+[Adam Sadowsky] 18:07:50
+And it's pushed on pickup.
+
+[Junfan Zhu] 18:08:06
+So this is my… I'm building, like, um, the front-end React stuff, and same, we use, uh, client.js to handle the API stuff.
+
+[Junfan Zhu] 18:08:17
+Uh, the listing is dealing with, like, showing the range from, uh, of 20 out of, like, all those, uh, property cards. And here is basically dealing with, uh, um, numbers and stuff.
+
+[Junfan Zhu] 18:08:30
+And here, uh, in the property cards.
+
+[Junfan Zhu] 18:08:34
+It's like there's two function. One is like the.
+
+[Junfan Zhu] 18:08:39
+Where is it? Oh, yeah. It's getting the first photo. So it can be shown the property card, and it's parsing the Json format to, like, a real photograph.
+
+[Junfan Zhu] 18:08:52
+Next, it's, like, doing some formatting, and then it's just, like, using all the, like, single properties we get from the API and build them.
+
+[Junfan Zhu] 18:09:03
+as like a single card. So we we can have all the infos right here.
+
+[Junfan Zhu] 18:09:11
+Uh, for the showcase… wait…
+
+[Junfan Zhu] 18:09:24
+For the showcase, it's, like, hoverable, and all the information is listed, and for the… for the property that doesn't have photo, like, no photo is properly shown, and if I stop the backend.
+
+[Junfan Zhu] 18:09:40
+Server. So there is, like, an error pops out, and…
+
+[Junfan Zhu] 18:09:47
+If I restart it again, it's showing everything.
+
+[Junfan Zhu] 18:09:52
+So yeah, I think.
+
+[Junfan Zhu] 18:09:54
+That's all.
+
+[Beckham Yeoh] 18:10:01
+All right, cool. I guess that's it. That was pretty quick this week.
+
+[Beckham Yeoh] 18:10:09
+Um, yeah.
+
+[Beckham Yeoh] 18:10:10
+Cool. I guess I'll let you guys go. See you next week.
+
+[Junfan Zhu] 18:10:14
+See you next week.
+
+[Zhican Quan] 18:10:14
+Yeah. There you go. Bye.
+
+[Junfan Zhu] 18:10:16
+Bye.
+
