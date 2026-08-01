@@ -1,3 +1,4 @@
+// 6.31 tests for propertyfilters component
 import { render, screen, fireEvent } from '@testing-library/react';
 import PropertyFilters from './PropertyFilters';
 

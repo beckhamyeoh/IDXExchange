@@ -1,3 +1,4 @@
+// 6.30 tests for api client module
 import { fetchProperties } from './client';
 
 describe('fetchProperties', () => {

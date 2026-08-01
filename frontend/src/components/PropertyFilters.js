@@ -1,3 +1,4 @@
+// 6.27 PropertyFilters component with inputs
 import { useState } from 'react';
 
 const EMPTY_FILTERS = { city: '', zipcode: '', minPrice: '', maxPrice: '', 

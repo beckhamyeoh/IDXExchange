@@ -1,8 +1,10 @@
 // 5.26 fetches data and handles the loading/error/count states
+// 6.28  Integrate filters into the ListingsPage — searching updates the property list
+// 6.29 "Clear Filters" button resets the form and reloads all properties
 import { useState, useEffect, useRef } from 'react';
 import { fetchProperties } from '../api/client';
 import PropertyCard from '../components/PropertyCard';
-import PropertyFilters from '../components/PropertyFilters';
+import PropertyFilters from '../components/PropertyFilters'; // 6
 import Pagination from '../components/Pagination'
 
 const ITEMS_PER_PAGE = 20;
