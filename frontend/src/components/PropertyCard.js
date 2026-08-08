@@ -1,6 +1,6 @@
 // 5.24 listings page component with a grid of propertycard components
 // pull the first photo url out of L_Photos
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom"; // 8.38 make property cards clickable 
 import PropertyImageCarousel from "./PropertyImageCarousel";
 
 function PropertyCard({ property }) {

@@ -1,4 +1,5 @@
-// 8.37
+// 8.37 install React Router and set up routes: / for ListingsPage, /property/:id for
+// PropertyDetailPage
 
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import ListingsPage from './pages/ListingsPage';

@@ -22,3 +22,12 @@ export async function fetchPropertyDetail(id){
     }
     return response.json();
 }
+
+// 8.45 Display open houses with date, start/end time, and remarks 
+export async function fetchOpenHouses(id){
+        const response = await fetch(`${BASE_URL}/properties/${id}/openhouses`);
+    if (!response.ok){
+        throw new Error(`Failed to fetch open houses (status ${response.status})`);
+    }
+    return response.json();
+}

@@ -1,9 +1,12 @@
 // 8.38  Make property cards clickable — clicking navigates to the detail page
 
 import PropertyImageGallery from '../components/PropertyImageGallery';
+import PropertyMap from '../components/PropertyMap';
+import PropertyOpenHouses from '../components/PropertyOpenHouses';
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { fetchPropertyDetail } from '../api/client';
+
 
 function PropertyDetailPage() {
     const { id } = useParams();     //reads :id from url
@@ -42,10 +45,12 @@ function PropertyDetailPage() {
             <p>
                 {property.L_Keyword2 ?? '-'} beds · {property.LM_Dec_3 ?? '—'} baths · {' '}
                 {property.LM_Int2_3 ? Number(property.LM_Int2_3).toLocaleString() : '—'} sqft · {' '}
-                Built {property.YearBuilt >> '-'}
+                Built {property.YearBuilt ?? '-'}
             </p>
             <h3>Description</h3>
             <p>{property.L_Remarks || 'No description available.'}</p>
+            <PropertyMap lat={property.LMD_MP_Latitude} lng={property.LMD_MP_Longitude} address={property.L_Address} />
+            <PropertyOpenHouses listingId={property.L_ListingID} />
         </div>
     );
 }

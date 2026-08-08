@@ -1,4 +1,4 @@
-// 8.40
+// 8.40 Build a PropertyImageCarousel component for listing cards
 import { useState } from 'react';
 
 // parse all photo urls from L_Photos defensively
