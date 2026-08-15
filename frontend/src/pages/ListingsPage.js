@@ -6,6 +6,8 @@ import { fetchProperties } from '../api/client';
 import PropertyCard from '../components/PropertyCard';
 import PropertyFilters from '../components/PropertyFilters'; // 6
 import Pagination from '../components/Pagination'
+import { Link } from 'react-router-dom';
+import { useFavorites } from '../hooks/useFavorites';
 
 const ITEMS_PER_PAGE = 20;
 
@@ -16,7 +18,8 @@ function ListingsPage(){
     const [ filters, setFilters ] = useState({});   // applied filters
     const [ currentPage, setCurrentPage ] = useState(1);
     const requestIdRef = useRef(0);             // track latest request
-
+    const { favorites } = useFavorites();
+    
     // re-fetch whenever the filters or the page changes
     useEffect(() => {
         setLoading(true);
@@ -53,6 +56,7 @@ function ListingsPage(){
     return (
         <div>
             <h1>Properties</h1>
+            <Link to="/favorites">❤️ Favorites ({favorites.length})</Link>
             <PropertyFilters onSearch={handleSearch} />
 
             {loading && <p>Loading properties...</p>}
