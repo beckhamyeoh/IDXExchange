@@ -3,6 +3,7 @@
 import { useNavigate } from "react-router-dom"; // 8.38 make property cards clickable 
 import PropertyImageCarousel from "./PropertyImageCarousel";
 import { useFavorites } from "../hooks/useFavorites"; // 9.2 use favorites hook
+import PropTypes from 'prop-types';
 
 function PropertyCard({ property }) {
     const navigate = useNavigate();                 // so each card can trigger nav
@@ -44,5 +45,19 @@ function PropertyCard({ property }) {
         </div>
     );
 }
+
+PropertyCard.propTypes = {
+    property: PropTypes.shape({
+        L_ListingID: PropTypes.string.isRequired,
+        L_SystemPrice: PropTypes.number,
+        L_Address: PropTypes.string,
+        L_City: PropTypes.string,
+        L_State: PropTypes.string,
+        L_Keyword2: PropTypes.number,
+        LM_Dec_3: PropTypes.string,
+        LM_Int2_3: PropTypes.number,
+        L_Photos: PropTypes.arrayOf(PropTypes.string),
+    }).isRequired
+};
 
 export default PropertyCard;

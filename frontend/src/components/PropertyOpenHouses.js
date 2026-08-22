@@ -1,6 +1,7 @@
 //8.45 display open houses with date, start/end time, and remarks
 import { useState, useEffect } from 'react';
 import { fetchOpenHouses } from '../api/client';
+import { formatTime, formatDate } from '../utils/format';
 
 // remarks live inside the all_data JSON blob
 function getRemarks(allData) {
@@ -9,20 +10,6 @@ function getRemarks(allData) {
     } catch {
         return null;
     }
-}
-
-// 12h time formatting
-function formatTime(t){
-    if (!t) return '';
-    const [h, m] = t.split(':');
-    const hour = Number(h);
-    const hour12 = hour % 12 || 12
-    return `${hour12}:${m} ${hour >= 12 ? 'PM' : 'AM'}`;
-}
-
-function formatDate(d){
-    if (!d) return '';
-    return new Date(d).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 }
 
 function PropertyOpenHouses({ listingId }) {

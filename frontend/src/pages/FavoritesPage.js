@@ -1,3 +1,4 @@
+// 9.2 favorites. store IDs of favorited properties in localStorage, and provide a hook to access them
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useFavorites } from '../hooks/useFavorites';
