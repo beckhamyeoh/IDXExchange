@@ -23,6 +23,12 @@ app.get('/api/health', async(req, res) => {
     }
 });
 
-app.listen(PORT, () => {
-    console.log('Server is running on http://localhost:' + PORT);
-});
+// Only start the server when run directly (node index.js),
+// not when imported by tests (Supertest imports the app without a live server).
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log('Server is running on http://localhost:' + PORT);
+    });
+}
+
+module.exports = app;
