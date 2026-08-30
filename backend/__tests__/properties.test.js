@@ -1,4 +1,4 @@
-// Mock the database pool so tests never touch a real DB — we control what query() returns.
+// Mock the database pool so tests never touch a real DB
 jest.mock('../db', () => ({ query: jest.fn() }));
 
 const request = require('supertest');
