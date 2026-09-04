@@ -1,6 +1,12 @@
 // 8.41 PropertyImageGallery component for the detail page (main image,
 // thumbnail strip, lightbox on click)
 import { useState, useEffect } from 'react';
+import { FALLBACK_IMG } from '../utils/imageFallback';
+
+const handleImgError = (e) => {
+  e.currentTarget.onerror = null;   // avoid a loop if the fallback itself fails
+  e.currentTarget.src = FALLBACK_IMG;
+};
 
 function parsePhotos(photosRaw){
     try{
@@ -14,6 +20,7 @@ function PropertyImageGallery({ photosRaw, alt }){
     const photos = parsePhotos(photosRaw);
     const [current, setCurrent] = useState(0);
     const [lightboxOpen, setLightboxOpen] = useState(false);
+    const [failed, setFailed] = useState([]);   // indices whose photo URL is dead
 
     // keyboard controls: on doc so they always fire
     useEffect(() => {
@@ -31,6 +38,17 @@ function PropertyImageGallery({ photosRaw, alt }){
         return () => document.removeEventListener('keydown', handleKey);
     }, [lightboxOpen, photos.length]);
 
+    // when the main image fails, remember that index and jump to the first working photo
+    const handleMainError = () => {
+        setFailed((prev) => {
+            const next = prev.includes(current) ? prev : [...prev, current];
+            const firstWorking = photos.findIndex((_, i) => !next.includes(i));
+            if (firstWorking !== -1) setCurrent(firstWorking);
+            return next;
+        });
+    };
+    const allPhotosFailed = failed.length >= photos.length;
+    
     if (photos.length === 0) {
         return <div className="gallery-placeholder">No photos available</div>;
     }
@@ -39,8 +57,9 @@ function PropertyImageGallery({ photosRaw, alt }){
         <div className="gallery">
             <img
                 className="gallery-main"
-                src={photos[current]}
+                src={allPhotosFailed ? FALLBACK_IMG : photos[current]}
                 alt={alt}
+                onError={handleMainError}
                 onClick={() => setLightboxOpen(true)}
             />
 
@@ -51,6 +70,7 @@ function PropertyImageGallery({ photosRaw, alt }){
                         src={url}
                         alt={`${alt} thumbnail ${i + 1}`}
                         className={i === current ? 'thumb active' : 'thumb'}
+                        onError={handleImgError}
                         onClick={() => setCurrent(i)}
                     />
                 ))}
@@ -62,6 +82,7 @@ function PropertyImageGallery({ photosRaw, alt }){
                         className="lightbox-img"
                         src={photos[current]}
                         alt={alt}
+                        onError={handleImgError}
                         onClick={(e) => e.stopPropagation()}        // click on img doesnt close
                     />
                 </div>
