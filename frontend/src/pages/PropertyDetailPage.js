@@ -4,12 +4,13 @@ import PropertyImageGallery from '../components/PropertyImageGallery';
 import PropertyMap from '../components/PropertyMap';
 import PropertyOpenHouses from '../components/PropertyOpenHouses';
 import { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { fetchPropertyDetail } from '../api/client';
 
 
 function PropertyDetailPage() {
     const { id } = useParams();     //reads :id from url
+    const navigate = useNavigate();
     const [property, setProperty] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -25,7 +26,7 @@ function PropertyDetailPage() {
     if (error) {
         return (
             <div className="property-detail">
-                <Link to="/">Back to listings</Link>
+                <button className="back-link" onClick={() => navigate(-1)}>← Back to listings</button>
                 <p>Could not load this property: {error}</p>
             </div>
         );
@@ -37,7 +38,7 @@ function PropertyDetailPage() {
 
     return (
         <div className="property-detail">
-            <Link to="/">Back to listings</Link>
+            <button className="back-link" onClick={() => navigate(-1)}>← Back to listings</button>
             <PropertyImageGallery photosRaw={property.L_Photos} alt={property.L_Address} />
             <h1>{price}</h1>
             <h2>{property.L_Address}</h2>

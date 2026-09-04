@@ -1,51 +1,67 @@
-// 5.26 fetches data and handles the loading/error/count states
-// 6.28  Integrate filters into the ListingsPage — searching updates the property list
-// 6.29 "Clear Filters" button resets the form and reloads all properties
+// 5.26 fetches data and handles loading/error/count states
+// 6.28 filters integrated; 6.29 clear button
+// 12 filters + page live in the URL query string, so they survive navigating
+// into a listing and back — and make the search shareable/bookmarkable
 import { useState, useEffect, useRef } from 'react';
+import { useSearchParams, Link } from 'react-router-dom';
 import { fetchProperties } from '../api/client';
 import PropertyCard from '../components/PropertyCard';
-import PropertyFilters from '../components/PropertyFilters'; // 6
-import Pagination from '../components/Pagination'
-import { Link } from 'react-router-dom';
+import PropertyFilters from '../components/PropertyFilters';
+import Pagination from '../components/Pagination';
 import { useFavorites } from '../hooks/useFavorites';
 
 const ITEMS_PER_PAGE = 20;
+const FILTER_KEYS = ['city', 'zipcode', 'minPrice', 'maxPrice', 'beds', 'baths'];
 
 function ListingsPage(){
-    const [ data, setData ] = useState( null ); // the api response
-    const [ loading, setLoading ] = useState(true); // whether the api call is in progress
-    const [ error, setError ] = useState(null); // any error that occurred during the api call
-    const [ filters, setFilters ] = useState({});   // applied filters
-    const [ currentPage, setCurrentPage ] = useState(1);
-    const requestIdRef = useRef(0);             // track latest request
+    const [ data, setData ] = useState(null);
+    const [ loading, setLoading ] = useState(true);
+    const [ error, setError ] = useState(null);
+    const [ searchParams, setSearchParams ] = useSearchParams();
+    const requestIdRef = useRef(0);
     const { favorites } = useFavorites();
-    
-    // re-fetch whenever the filters or the page changes
+
+    // read current filters + page straight from the URL
+    const currentPage = Number(searchParams.get('page')) || 1;
+    const filters = FILTER_KEYS.reduce((acc, key) => {
+        acc[key] = searchParams.get(key) || '';
+        return acc;
+    }, {});
+
+    // re-fetch whenever the URL (filters or page) changes
     useEffect(() => {
         setLoading(true);
         setError(null);
         const requestId = ++requestIdRef.current;
 
         const active = {};
-        Object.keys(filters).forEach((key) => {
-            if (filters[key] !== '') active[key] = filters[key];
+        FILTER_KEYS.forEach((key) => {
+            const val = searchParams.get(key);
+            if (val) active[key] = val;
         });
-
-        const offset = (currentPage - 1) * ITEMS_PER_PAGE;
+        const page = Number(searchParams.get('page')) || 1;
+        const offset = (page - 1) * ITEMS_PER_PAGE;
 
         fetchProperties({ ...active, limit: ITEMS_PER_PAGE, offset })
             .then((result) => { if (requestId === requestIdRef.current) setData(result); })
             .catch((err) => { if (requestId === requestIdRef.current) setError(err.message); })
             .finally(() => { if (requestId === requestIdRef.current) setLoading(false); });
-    }, [filters, currentPage]);
+    }, [searchParams]);
 
+    // searching writes filters into the URL and resets to page 1
     const handleSearch = (newFilters) => {
-        setFilters(newFilters);
-        setCurrentPage(1);
+        const params = new URLSearchParams();
+        FILTER_KEYS.forEach((key) => {
+            if (newFilters[key] !== '') params.set(key, newFilters[key]);
+        });
+        setSearchParams(params);   // no page param => page 1
     };
 
+    // paging keeps the current filters and just changes the page
     const handlePageChange = (page) => {
-        setCurrentPage(page);
+        const params = new URLSearchParams(searchParams);
+        params.set('page', page);
+        setSearchParams(params);
         window.scrollTo(0, 0);
     };
 
@@ -57,7 +73,7 @@ function ListingsPage(){
         <div>
             <h1>Properties</h1>
             <Link to="/favorites">❤️ Favorites ({favorites.length})</Link>
-            <PropertyFilters onSearch={handleSearch} />
+            <PropertyFilters onSearch={handleSearch} initialFilters={filters} />
 
             {loading && <p>Loading properties...</p>}
             {error && <p>Error loading properties: {error}</p>}
@@ -85,6 +101,5 @@ function ListingsPage(){
         </div>
     );
 }
-
 
 export default ListingsPage;

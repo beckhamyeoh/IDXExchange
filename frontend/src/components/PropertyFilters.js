@@ -4,8 +4,8 @@ import { useState } from 'react';
 const EMPTY_FILTERS = { city: '', zipcode: '', minPrice: '', maxPrice: '', 
     beds: '', baths: '' };
 
-function PropertyFilters({ onSearch }){
-    const [filters, setFilters] = useState(EMPTY_FILTERS);
+function PropertyFilters({ onSearch, initialFilters }){
+    const [filters, setFilters] = useState(initialFilters || EMPTY_FILTERS);
 
     // one handler for all inputs
     const handleChange = (e) => {
