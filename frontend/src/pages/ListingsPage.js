@@ -71,8 +71,10 @@ function ListingsPage(){
 
     return (
         <div>
-            <h1>Properties</h1>
-            <Link to="/favorites">❤️ Favorites ({favorites.length})</Link>
+            <header className="app-header">
+                <h1 className="app-title">IDX Properties</h1>
+                <Link className="favorites-link" to="/favorites">❤️ Favorites ({favorites.length})</Link>
+            </header>
             <PropertyFilters onSearch={handleSearch} initialFilters={filters} />
 
             {loading && <p>Loading properties...</p>}
@@ -83,7 +85,7 @@ function ListingsPage(){
                     <p>No properties found. Try adjusting your filters.</p>
                 ) : (
                     <>
-                        <p>Showing {startItem}-{endItem} of {data.total.toLocaleString()} properties</p>
+                        <p className="results-count">Showing {startItem}-{endItem} of {data.total.toLocaleString()} properties</p>
                         <div className="property-grid">
                             {data.results.map((property) => (
                                 <PropertyCard key={property.id} property={property} />

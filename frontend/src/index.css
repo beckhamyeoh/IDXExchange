@@ -102,3 +102,90 @@ code {
   z-index: 1000; cursor: pointer;
 }
 .lightbox-img { max-width: 90vw; max-height: 90vh; object-fit: contain; cursor: default; }
+
+/* --- header bar --- */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.app-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #2c3e50;
+}
+.favorites-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background: #fff;
+  color: #2c3e50;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  transition: background .15s ease, border-color .15s ease;
+}
+.favorites-link:hover { background: #f8f9fa; border-color: #cbd5e1; }
+
+/* --- filter toolbar --- */
+.property-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #e5e7eb;
+}
+.property-filters input,
+.property-filters select {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 14px;
+  color: #1f2937;
+}
+.property-filters input { min-width: 140px; }
+.property-filters input:focus,
+.property-filters select:focus {
+  outline: none;
+  border-color: #2c3e50;
+  box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.12);
+}
+.property-filters button {
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background .15s ease;
+}
+.property-filters button[type="submit"] { background: #2c3e50; color: #fff; }
+.property-filters button[type="submit"]:hover { background: #1f2d3a; }
+.property-filters button[type="button"] {
+  background: #fff; color: #2c3e50; border-color: #cbd5e1;
+}
+.property-filters button[type="button"]:hover { background: #f1f5f9; }
+
+/* --- results count --- */
+.results-count {
+  margin: 0;
+  padding: 16px 20px 0;
+  color: #6b7280;
+  font-size: 14px;
+}
